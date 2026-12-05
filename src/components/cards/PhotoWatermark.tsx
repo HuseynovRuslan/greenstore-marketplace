@@ -11,11 +11,11 @@ export function PhotoWatermark({ size = 'md', className }: { size?: 'md' | 'lg';
     <span aria-hidden className={cn('pointer-events-none absolute inset-0 flex items-center justify-center select-none', className)}>
       <span
         className={cn(
-          'flex items-center gap-[0.25em] leading-none font-medium whitespace-nowrap text-white/55 text-shadow-sm text-shadow-ink/25',
+          'flex items-center gap-[0.25em] leading-none font-medium whitespace-nowrap text-white/35 text-shadow-sm text-shadow-ink/15',
           size === 'lg' ? 'text-[34px] md:text-[54px]' : 'text-[26px] md:text-[42px]',
         )}
       >
-        <Leaf aria-hidden strokeWidth={1.5} className="size-[1.05em] drop-shadow-sm drop-shadow-ink/25" />
+        <Leaf aria-hidden strokeWidth={1.5} className="size-[1.05em] drop-shadow-sm drop-shadow-ink/15" />
         GreenStore
       </span>
     </span>
