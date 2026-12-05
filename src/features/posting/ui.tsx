@@ -3,6 +3,7 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Check, ImageIcon } from 'lucide-react'
+import { PhotoBackdrop } from '@/components/cards/PhotoBackdrop'
 import { cityName } from '@/data/cities'
 import { optionClass } from '@/features/search/filterStyles'
 import { listingPrice } from '@/features/listing/facts'
@@ -262,8 +263,16 @@ export function DraftCard({ draft, cover }: { draft: PostingDraft; cover?: strin
   const line = attributeLine(draft.categoryId, draft.attrs).join(' · ')
   return (
     <div aria-hidden className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-[11px]">
-      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-mint text-muted">
-        {cover ? <img src={cover} alt="" className="size-full object-cover" /> : <ImageIcon size={28} strokeWidth={1.6} />}
+      {/* The cover as the real card shows it: whole, the room around it filled from its own edges (CardImage). */}
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-mint text-muted">
+        {cover ? (
+          <>
+            <PhotoBackdrop src={cover} />
+            <img src={cover} alt="" className="relative size-full object-contain" />
+          </>
+        ) : (
+          <ImageIcon size={28} strokeWidth={1.6} />
+        )}
       </div>
       <div className="flex flex-col gap-[3px] px-1 pb-1">
         {/* Before a price is written the card says «Qiymət» in muted text, like «Elanın başlığı» below. */}

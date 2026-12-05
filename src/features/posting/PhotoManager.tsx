@@ -23,6 +23,7 @@ const iconButton =
 const rules = [
   'Öz bitkinizin və ya məhsulunuzun şəkli',
   'İşıqlı yerdə, bütün bitki görünsün; ilk şəkil örtük olur',
+  'Ən yaxşı ölçü: üfüqi 4:3, ən azı 1200 × 900 piksel, bitki ortada. Şaquli şəkil də olar: kənarları şəklin fonu ilə tamamlanır',
   'Skrinşot, loqo, yazı və internetdən şəkil olmasın',
 ]
 
