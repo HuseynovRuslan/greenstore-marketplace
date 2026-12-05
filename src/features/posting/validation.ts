@@ -2,7 +2,7 @@ import { subcategoriesOf } from '@/data/categories'
 import { isPersonName } from '@/lib/names'
 import { phoneFieldError } from '@/lib/phone'
 import { parseNumberValue, SERVICE_CATEGORY, visibleAttributes } from './attributes'
-import { DESCRIPTION_MAX, DESCRIPTION_MIN, MAX_PHOTOS, TITLE_MAX, TITLE_MIN, type PostingDraft, type StepNumber } from './draft'
+import { DESCRIPTION_MAX, MAX_PHOTOS, TITLE_MAX, TITLE_MIN, type PostingDraft, type StepNumber } from './draft'
 
 /*
  * Step validation of «Elan yerləşdir». Errors are keyed by field id (the DOM id of the control is `f-<key>`), worded
@@ -68,10 +68,9 @@ export function validateStep(step: StepNumber, d: PostingDraft): StepErrors {
           set(`attr.${a.id}`, `${a.maxLength} simvoldan uzun olmasın.`)
         }
       }
+      // The description is optional (Dec 2026); when written it has a limit and no phone number.
       const text = d.description.trim()
-      if (!text) e.description = 'Təsvir yazın: vəziyyəti, ölçünü, nə daxil olduğunu.'
-      else if (text.length < DESCRIPTION_MIN) e.description = `Bir az ətraflı yazın: ən azı ${DESCRIPTION_MIN} simvol.`
-      else if (text.length > DESCRIPTION_MAX) e.description = `Təsvir ${DESCRIPTION_MAX} simvoldan uzun ola bilməz.`
+      if (text.length > DESCRIPTION_MAX) e.description = `Təsvir ${DESCRIPTION_MAX} simvoldan uzun ola bilməz.`
       else if (PHONE_IN_TEXT.test(text)) e.description = 'Telefon nömrəsini təsvirdən çıxarın: onu «Əlaqə» addımında göstərəcəyik.'
       break
     }

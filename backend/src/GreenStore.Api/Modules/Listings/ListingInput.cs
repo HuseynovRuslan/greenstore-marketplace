@@ -115,7 +115,6 @@ public static partial class ListingInputRules
 {
     public const int TitleMin = 5;
     public const int TitleMax = 80;
-    public const int DescriptionMin = 20;
     public const int DescriptionMax = 3000;
     public const int ContactNameMin = 2;
     public const int ContactNameMax = 50;
@@ -298,9 +297,12 @@ public static partial class ListingInputRules
         var title = Clean(input.Title);
         errors.Add("title", Length(title, TitleMin, TitleMax));
 
+        // The description is optional (5 December 2026, backend-contract.md 1.3); when written it has the upper limit and
+        // no phone number.
         var description = Clean(input.Description);
-        errors.Add("description", Length(description, DescriptionMin, DescriptionMax)
-            ?? (description is not null && PhoneInText().IsMatch(description) ? ContainsPhone : null));
+        errors.Add("description", description is null ? null
+            : description.Length > DescriptionMax ? FieldErrors.TooLong
+            : PhoneInText().IsMatch(description) ? ContainsPhone : null);
 
         var attributes = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var (key, value) in input.Attributes ?? [])
@@ -496,7 +498,7 @@ public static partial class ListingInputRules
             SubcategoryId = subcategoryIds.FirstOrDefault(),
             SubcategoryIds = subcategoryIds,
             Title = title!,
-            Description = description!,
+            Description = description ?? string.Empty,
             Attributes = attributes,
             Species = plant?.Species,
             HeightMinCm = plant?.HeightMin,

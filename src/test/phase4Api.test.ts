@@ -445,6 +445,14 @@ describe('«Elan yerləşdir» sends the sub-category’s id (backend-contract.m
     expect(toListingInput(product)).not.toHaveProperty('subcategoryIds')
   })
 
+  it('lets the description be left out (Dec 2026), but not too long or with a phone number', () => {
+    const base = { ...withCategory(createDraft({ name: 'Elvin', phone: '+994505551234' }), 'product', 'agaclar'), title: 'Abelia Grandiflora' }
+    expect(validateStep(2, { ...base, description: '' })).not.toHaveProperty('description')
+    expect(validateStep(2, { ...base, description: 'Gözəl kol' })).not.toHaveProperty('description')
+    expect(validateStep(2, { ...base, description: 'a'.repeat(3001) })).toHaveProperty('description')
+    expect(validateStep(2, { ...base, description: 'Zəng edin: 050 555 12 34' })).toHaveProperty('description')
+  })
+
   it('reads a draft saved before Nov 2026 (one service type) as a list, and drops a type no longer offered', () => {
     const old = { ...withCategory(createDraft(), 'service', 'landsaft-xidmetleri'), subcategory: 'Bağ baxımı' } as Partial<PostingDraft>
     delete old.types

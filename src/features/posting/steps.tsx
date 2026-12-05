@@ -271,6 +271,7 @@ export function DetailsStep(props: StepProps) {
       <TextAreaField
         id={id('description')}
         label="Təsvir"
+        optional
         rows={7}
         placeholder={
           plant

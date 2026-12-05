@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { PhotoWatermark } from '@/components/cards/PhotoWatermark'
 import { cn } from '@/lib/format'
 import { useSnapIndex } from './useSnapIndex'
 
@@ -124,7 +125,7 @@ export function Lightbox({ images, title, start, onClose, captions }: LightboxPr
           {images.map((src, i) => (
             <div
               key={src}
-              className={cn('h-full w-full shrink-0 snap-center', zoomed && i === index ? 'overflow-auto' : 'flex items-center justify-center overflow-hidden')}
+              className={cn('relative h-full w-full shrink-0 snap-center', zoomed && i === index ? 'overflow-auto' : 'flex items-center justify-center overflow-hidden')}
               onDoubleClick={toggleZoom}
             >
               <img
@@ -138,6 +139,8 @@ export function Lightbox({ images, title, start, onClose, captions }: LightboxPr
                   zoomed && i === index ? 'h-[200%] w-[200%] max-w-none cursor-zoom-out object-contain' : 'max-h-full max-w-full cursor-zoom-in object-contain',
                 )}
               />
+              {/* The brand mark over the photo; not on a zoomed one (it would scroll away with the photo). */}
+              {!(zoomed && i === index) && <PhotoWatermark size="lg" />}
             </div>
           ))}
         </div>
