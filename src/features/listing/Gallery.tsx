@@ -3,6 +3,7 @@
 import { useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, Expand, ImageOff } from 'lucide-react'
 import { PhotoBackdrop } from '@/components/cards/PhotoBackdrop'
+import { PhotoWatermark } from '@/components/cards/PhotoWatermark'
 import { cn } from '@/lib/format'
 import { Lightbox } from './Lightbox'
 import { useSnapIndex } from './useSnapIndex'
@@ -74,6 +75,7 @@ export function Gallery({ images, title, badge, className }: GalleryProps) {
                 draggable={false}
                 className="relative size-full object-contain select-none"
               />
+              <PhotoWatermark />
             </button>
           ))}
         </div>
