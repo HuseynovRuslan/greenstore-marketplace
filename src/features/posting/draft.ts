@@ -25,7 +25,6 @@ export const STEP_COUNT = STEPS.length
 
 export const TITLE_MIN = 5
 export const TITLE_MAX = 80
-export const DESCRIPTION_MIN = 20
 export const DESCRIPTION_MAX = 3000
 export const MAX_PHOTOS = 12
 export const MAX_PHOTO_MB = 10

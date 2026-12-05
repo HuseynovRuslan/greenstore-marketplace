@@ -87,10 +87,12 @@ public sealed class ListingInputRulesTests
 
         Assert.Null(content);
         var codes = Errors(errors);
-        foreach (var field in new[] { "kind", "categoryId", "title", "description", "photoIds", "priceType", "cityId", "contactName", "contactPhone" })
+        foreach (var field in new[] { "kind", "categoryId", "title", "photoIds", "priceType", "cityId", "contactName", "contactPhone" })
         {
             Assert.Equal(FieldErrors.Required, codes[field]);
         }
+        // The description is optional (Dec 2026).
+        Assert.False(codes.ContainsKey("description"));
     }
 
     [Theory]
@@ -104,11 +106,25 @@ public sealed class ListingInputRulesTests
         Assert.Equal(FieldErrors.TooLong, Errors(Validate(Tree() with { Title = new string('a', 81) }))["title"]);
 
     [Theory]
-    [InlineData("Qısa təsvir", FieldErrors.TooShort)]
     [InlineData("Zəng edin: 050 555 12 34, gec saatlarda da", ListingInputRules.ContainsPhone)]
     [InlineData("Zəng edin: +994505551234 nömrəsinə, hər gün", ListingInputRules.ContainsPhone)]
-    public void The_description_is_long_enough_and_has_no_phone_number(string description, string code) =>
+    public void The_description_has_no_phone_number(string description, string code) =>
         Assert.Equal(code, Errors(Validate(Tree() with { Description = description }))["description"]);
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("   ")]
+    [InlineData("Qısa təsvir")]
+    public void The_description_is_optional_and_may_be_short(string? description)
+    {
+        var (content, errors) = Validate(Tree() with { Description = description });
+        Assert.False(Errors(errors).ContainsKey("description"));
+        Assert.Equal(description?.Trim() ?? string.Empty, content!.Description);
+    }
+
+    [Fact]
+    public void A_description_over_3000_characters_is_too_long() =>
+        Assert.Equal(FieldErrors.TooLong, Errors(Validate(Tree() with { Description = new string('a', 3001) }))["description"]);
 
     [Fact]
     public void Paragraphs_of_the_description_are_kept() =>
