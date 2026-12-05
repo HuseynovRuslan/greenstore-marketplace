@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ExternalLink, ImageOff } from 'lucide-react'
+import { PhotoBackdrop } from '@/components/cards/PhotoBackdrop'
 import { cn } from '@/lib/format'
 
 /**
@@ -22,7 +23,8 @@ export function ReviewGallery({ images, title }: { images: string[]; title: stri
   return (
     <div className="flex w-full flex-col gap-2.5">
       <div className="relative w-full overflow-hidden rounded-lg bg-sand">
-        <img src={current} alt={`${title}: şəkil ${index + 1}`} className="mx-auto aspect-[4/3] max-h-[440px] w-full object-contain" />
+        <PhotoBackdrop src={current} />
+        <img src={current} alt={`${title}: şəkil ${index + 1}`} className="relative mx-auto aspect-[4/3] max-h-[440px] w-full object-contain" />
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-2.5">
           <span className="rounded-md bg-ink/70 px-2 py-1 text-xs font-semibold text-white tabular-nums">
             {index + 1} / {images.length}

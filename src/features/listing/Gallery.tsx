@@ -2,6 +2,7 @@
 
 import { useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, Expand, ImageOff } from 'lucide-react'
+import { PhotoBackdrop } from '@/components/cards/PhotoBackdrop'
 import { cn } from '@/lib/format'
 import { Lightbox } from './Lightbox'
 import { useSnapIndex } from './useSnapIndex'
@@ -21,8 +22,9 @@ interface GalleryProps {
  * Listing photos (every one, cover first). The stage is a scroll-snap track: swipe on touch screens, the arrow
  * buttons or ← / → with a mouse and keyboard. The counter and the thumbnail strip (from 768 px) follow the photo on
  * the stage; a tap on the photo opens the full-screen viewer at the same photo, and closing it brings the stage there.
- * The stage keeps a fixed 4:3 box while photos load (no layout shift); the first photo loads eagerly (it is the
- * page's largest image), the others lazily. Phones show the stage edge to edge.
+ * The stage keeps a fixed 4:3 box while photos load (no layout shift); each photo is shown whole over a blurred copy
+ * of itself (a 3:4 studio shot is not cut at the top). The first photo loads eagerly (it is the page's largest image),
+ * the others lazily. Phones show the stage edge to edge.
  */
 export function Gallery({ images, title, badge, className }: GalleryProps) {
   const { trackRef, index, goTo } = useSnapIndex(images.length)
@@ -60,8 +62,9 @@ export function Gallery({ images, title, badge, className }: GalleryProps) {
               aria-label={`Şəkli böyüt: ${i + 1} / ${count}`}
               // Off-screen slides stay out of the Tab order; the arrows and thumbnails reach them.
               tabIndex={i === index ? 0 : -1}
-              className="relative h-full w-full shrink-0 cursor-zoom-in snap-center focus-visible:outline-offset-[-4px]"
+              className="relative h-full w-full shrink-0 cursor-zoom-in snap-center overflow-hidden focus-visible:outline-offset-[-4px]"
             >
+              <PhotoBackdrop src={src} />
               <img
                 src={src}
                 alt={i === 0 ? title : `${title} — şəkil ${i + 1}`}
@@ -69,7 +72,7 @@ export function Gallery({ images, title, badge, className }: GalleryProps) {
                 fetchPriority={i === 0 ? 'high' : undefined}
                 decoding={i === 0 ? 'sync' : 'async'}
                 draggable={false}
-                className="size-full object-cover select-none"
+                className="relative size-full object-contain select-none"
               />
             </button>
           ))}
